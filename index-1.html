@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#075b45"><title>هابي ميكس</title>
+<style>
+:root{--g:#075b45;--gold:#c99a32;--bg:#f3f6f4;--ink:#17352c}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(120deg,#064b3b,#087653);color:white;padding:18px 16px;border-radius:0 0 20px 20px}
+header h1{margin:0;font-size:23px}header small{opacity:.85}
+main{max-width:900px;margin:auto;padding:12px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+button,.btn{border:0;border-radius:10px;padding:11px 9px;background:#e1ece7;color:var(--g);font-weight:bold;font-size:14px}
+button.primary,.active{background:var(--g)!important;color:white!important}
+button.gold{background:var(--gold);color:#fff}.danger{background:#fbe5e3;color:#9b2929}
+.card{background:white;padding:14px;border-radius:15px;margin:10px 0;box-shadow:0 2px 10px #163c2910}
+h2{font-size:18px;margin:3px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;font-size:13px;color:#45645a;margin-bottom:5px}
+input,select{width:100%;padding:11px;border:1px solid #d5e1db;border-radius:9px;background:white;font-size:15px;color:#17352c}
+.full{grid-column:1/-1}.muted{font-size:12px;color:#72847d}.stat{font-size:22px;font-weight:bold;color:var(--g)}
+.page{display:none}.page.show{display:block}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}th,td{padding:8px;border-bottom:1px solid #e7eee9;text-align:right}
+th{background:#edf4f0;color:#075b45;position:sticky;top:0}.tablewrap{overflow:auto;max-height:55vh}
+.badge{display:inline-block;background:#edf4f0;padding:4px 7px;border-radius:7px;font-size:11px}
+hr{border:0;border-top:1px solid #edf1ee;margin:13px 0}
+@media(max-width:540px){.grid{grid-template-columns:1fr 1fr}nav{grid-template-columns:repeat(3,1fr)}button{font-size:12px;padding:10px 5px}}
+@media print{
+  @page{size:auto;margin:12mm}
+  body{background:#fff!important;color:#000!important;font-family:Tahoma,Arial,sans-serif}
+  header,nav,.noprint,button,.actions,input,select,label{display:none!important}
+  main{max-width:none!important;margin:0!important;padding:0!important}
+  .page{display:none!important}
+  #reports.page.show{display:block!important}
+  #reports>.card:first-child{display:none!important}
+  #reports>.card:last-child{display:block!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+  #reportTitle h2{display:block!important;font-size:18px!important;text-align:center;margin:0 0 10px!important;color:#000!important}
+  #reportSummary{display:block!important;font-size:12px!important;color:#000!important;margin:0 0 12px!important}
+  .tablewrap{max-height:none!important;overflow:visible!important}
+  table{width:100%!important;min-width:0!important;font-size:10px!important;border-collapse:collapse!important}
+  th,td{padding:6px!important;border:1px solid #777!important;color:#000!important;background:#fff!important;position:static!important}
+  th{font-weight:bold!important;background:#eee!important}
+  .badge{background:none!important;padding:0!important;border-radius:0!important}
+}
+</style></head><body>
+<header><h1>هابي ميكس</h1><small>إدارة المبيعات والتوزيع والمخازن — يعمل بدون إنترنت</small></header>
+<main>
+<nav class="noprint">
+<button class="active" data-page="home">الرئيسية</button><button data-page="move">حركة جديدة</button><button data-page="masters">البيانات</button><button data-page="reports">التقارير</button><button data-page="balances">الأرصدة</button><button data-page="backup">النسخ الاحتياطي</button>
+</nav>
+<section id="home" class="page show">
+<div class="grid">
+<div class="card"><label>عدد الأصناف</label><div class="stat" id="nItems">0</div></div>
+<div class="card"><label>عدد العملاء</label><div class="stat" id="nCustomers">0</div></div>
+<div class="card"><label>صافي المبيعات</label><div class="stat" id="nSales">0</div></div>
+<div class="card"><label>عدد الحركات</label><div class="stat" id="nMoves">0</div></div></div>
+<div class="grid" id="homeCashSummary"><div class="card"><label>رصيد النقدية</label><div class="stat" id="homeCash">0</div></div><div class="card"><label>رصيد فودافون كاش</label><div class="stat" id="homeVodafone">0</div></div></div>
+<div class="card"><h2>اختصارات</h2><div class="grid">
+<button onclick="go('move');setType('بيع')">فاتورة مبيعات</button><button onclick="go('move');setType('تحميل للعربية')">تحميل عربية</button>
+<button onclick="go('move');setType('وارد للمخزن')">إذن وارد</button><button onclick="go('move');setType('مرتجع من العميل للعربية')">مرتجع عميل</button>
+<button onclick="go('move');setType('مرتجع من العربية للمخزن')">تنزيل / مرتجع مخزن</button><button onclick="go('move');setType('إذن قبض')">إذن قبض</button>
+<button onclick="go('move');setType('إذن صرف')">إذن صرف</button></div></div>
+<div class="card"><h2>آخر الحركات</h2><div id="latest" class="muted">لا توجد حركات بعد.</div></div>
+</section>
+<section id="move" class="page"><div class="card"><h2>تسجيل حركة / مستند</h2>
+<div class="grid">
+<div><label>نوع الحركة</label><select id="type" onchange="formRules()">
+<option>بيع</option><option>تحميل للعربية</option><option>وارد للمخزن</option><option>مرتجع من العميل للعربية</option><option>مرتجع من العربية للمخزن</option><option>مرتجع للمخزن الرئيسي للشركة</option><option>تنزيل العربيات في المخزن</option><option>إذن قبض</option><option>إذن صرف</option></select></div>
+<div><label>التاريخ</label><input id="date" type="date"></div>
+<div><label>رقم المستند / الفاتورة</label><input id="doc" placeholder="يُنشأ تلقائياً إذا تُرك فارغاً"></div>
+<div><label>العميل</label><select id="customer"></select></div>
+<div><label>الصنف</label><select id="item"></select></div>
+<div><label>العربية</label><select id="car"><option value="">— اختر —</option><option>العربية 1</option><option>العربية 2</option><option>كبار العملاء</option></select></div>
+<div><label>المندوب</label><select id="rep"></select></div>
+<div><label>الكمية</label><input id="qty" type="number" step="0.01" min="0"></div>
+<div><label>سعر الوحدة</label><input id="price" type="number" step="0.01" min="0"></div>
+<div><label>الخصم %</label><input id="discount" type="number" step="0.01" min="0" value="0"></div>
+<div><label>البونص (كمية مجانية)</label><input id="bonus" type="number" step="0.01" min="0" value="0"></div>
+<div><label>المبلغ (للقبض/الصرف)</label><input id="amount" type="number" step="0.01" min="0"></div>
+<div><label>طريقة الدفع</label><select id="pay"><option>آجل</option><option>نقدي</option><option>فودافون كاش</option></select></div>
+<div><label>المورد / بند المصروف / البيان</label><input id="note"></div>
+<div><label>مرجع الفاتورة الأصلية (للمرتجع)</label><input id="ref"></div>
+<div class="full muted" id="calc">صافي الفاتورة سيُحسب تلقائياً بعد إدخال الكمية والسعر والخصم والبونص.</div>
+</div><div class="actions"><button class="primary" onclick="saveMove()">حفظ الحركة</button><button onclick="clearMove()">تفريغ النموذج</button></div>
+<p class="muted">كل صنف في الفاتورة يُسجل كسطر مستقل بنفس رقم الفاتورة. لا تُحذف الحركات القديمة عند إضافة حركة جديدة.</p>
+</div></section>
+<section id="masters" class="page">
+<div class="card"><h2>إضافة عميل</h2><div class="grid"><div><label>اسم العميل</label><input id="newCustomer" placeholder="اسم العميل"></div><div><label>رقم الموبايل</label><input id="custPhone"></div><div class="full"><label>العنوان / المجموعة</label><input id="custAddress" placeholder="العنوان أو تجزئة / جملة"></div></div><button class="primary" onclick="addCustomer()">حفظ العميل</button></div>
+<div class="card"><h2>إضافة صنف</h2><div class="grid"><div><label>اسم الصنف</label><input id="newItem"></div><div><label>الوحدة</label><input id="unit" placeholder="قطعة / كرتونة"></div><div><label>سعر البيع الافتراضي</label><input id="itemPrice" type="number" step="0.01"></div></div><button class="primary" onclick="addItem()">حفظ الصنف</button></div>
+<div class="card"><h2>إضافة مندوب</h2><div class="grid"><div><label>اسم المندوب</label><input id="newRep"></div><div><label>العربية / الفئة</label><select id="repCar"><option>العربية 1</option><option>العربية 2</option><option>كبار العملاء</option></select></div></div><button class="primary" onclick="addRep()">حفظ المندوب</button></div>
+<div class="card"><h2>البيانات المسجلة</h2><div id="masterLists"></div></div>
+</section>
+<section id="reports" class="page"><div class="card"><h2>التقارير التفصيلية</h2><div class="grid">
+<div><label>من تاريخ</label><input type="date" id="from"></div><div><label>إلى تاريخ</label><input type="date" id="to"></div>
+<div><label>نوع التقرير</label><select id="rtype"><option value="all">كل الحركات</option><option>بيع</option><option>تحميل للعربية</option><option>وارد للمخزن</option><option>مرتجع من العميل للعربية</option><option>مرتجع من العربية للمخزن</option><option>مرتجع للمخزن الرئيسي للشركة</option><option>تنزيل العربيات في المخزن</option><option>إذن قبض</option><option>إذن صرف</option><option value="cashbox">تقرير الخزنة</option><option value="salesitems">مبيعات الأصناف</option><option value="salescustomers">مبيعات العملاء</option><option value="salescars">مبيعات العربيات</option><option value="salesreps">مبيعات المناديب</option><option value="warehouseBalance">رصيد المخزن الرئيسي</option><option value="carBalance">رصيد العربيات</option><option value="incoming">تقرير الوارد</option><option value="supplies">تقرير التوريدات والتحصيلات</option><option value="customerStatement">كشف حساب العميل</option></select></div>
+<div><label>الصنف</label><select id="fitem"></select></div><div><label>العميل</label><select id="fcustomer"></select></div>
+<div><label>العربية</label><select id="fcar"><option value="">الكل</option><option>العربية 1</option><option>العربية 2</option><option>كبار العملاء</option></select></div>
+<div><label>المندوب</label><select id="frep"></select></div>
+</div><div class="actions"><button class="primary" onclick="runReport()">عرض التقرير</button><button onclick="window.print()">طباعة / حفظ PDF</button><button onclick="exportReport()">تصدير CSV لبرنامج Excel</button></div></div>
+<div class="card"><div id="reportTitle"><h2>نتيجة التقرير</h2></div><div id="reportSummary" class="muted"></div><div class="tablewrap" id="reportTable"></div></div>
+</section>
+<section id="balances" class="page">
+<div class="card"><h2>أرصدة البداية</h2><p class="muted">أدخل أرصدة أول يوم تشغيل فقط. هذه الأرقام تضاف إلى الحركات اللاحقة ولا تُعد حركة بيع أو شراء.</p><div id="openingEditor"></div><div class="actions"><button class="primary" onclick="saveOpenings()">حفظ أرصدة البداية</button></div></div>
+<div class="card"><h2>الخزنة</h2><div class="grid"><div><label>رصيد بداية النقدية</label><input id="openCash" type="number" step="0.01"></div><div><label>رصيد بداية فودافون كاش</label><input id="openVodafone" type="number" step="0.01"></div></div><div class="actions"><button class="primary" onclick="saveCashOpening()">حفظ رصيد بداية الخزنة</button></div><div id="cashboxSummary"></div></div>
+<div class="card"><h2>أرصدة المخزن والعربيات</h2><p class="muted">الأرصدة تشمل رصيد البداية وجميع الحركات المسجلة.</p><div class="actions"><button class="primary" onclick="renderBalances()">تحديث الأرصدة</button><button onclick="window.print()">طباعة</button></div><div id="balanceTables"></div></div></section>
+<section id="backup" class="page"><div class="card"><h2>حماية بياناتك</h2><p>البيانات تُحفظ محلياً على نفس الجهاز والمتصفح. اعمل نسخة احتياطية بانتظام، خصوصاً قبل تغيير الهاتف أو مسح بيانات المتصفح.</p><div class="actions"><button class="primary" onclick="backup()">تصدير نسخة احتياطية كاملة</button><label class="btn">استعادة نسخة احتياطية<input type="file" accept="application/json" onchange="restore(event)" hidden></label></div><hr><button class="danger" onclick="if(confirm('سيتم حذف جميع البيانات نهائياً من هذا الجهاز. هل أنت متأكد؟')){db={items:[],customers:[],reps:[],moves:[],opening:{warehouse:{},cars:{'العربية 1':{},'العربية 2':{},'كبار العملاء':{}},cash:0,vodafone:0}};persist();refresh()}">مسح كل البيانات</button></div></section>
+</main>
+<script>
+const KEY='happy_mix_db_v1';let db=JSON.parse(localStorage.getItem(KEY)||'null')||{items:[],customers:[],reps:[],moves:[]};db.opening=db.opening||{warehouse:{},cars:{'العربية 1':{},'العربية 2':{},'كبار العملاء':{}},cash:0,vodafone:0};db.opening.cars=db.opening.cars||{'العربية 1':{},'العربية 2':{},'كبار العملاء':{}};db.opening.warehouse=db.opening.warehouse||{};let lastReport=[];
+const EXCEL_CUSTOMERS=[{"id": "1", "name": "حسنى حرب"}, {"id": "2", "name": "مكه"}, {"id": "3", "name": "السلطان"}, {"id": "4", "name": "الباشا"}, {"id": "5", "name": "الشرباصي"}, {"id": "6", "name": "كراميل"}, {"id": "7", "name": "مرجان"}, {"id": "8", "name": "حماده حرب"}, {"id": "9", "name": "ابو عبده"}, {"id": "10", "name": "بيت الحلوانى"}, {"id": "11", "name": "الروضه"}, {"id": "12", "name": "ريحانه"}, {"id": "13", "name": "ارت"}, {"id": "14", "name": "الكرداوى"}, {"id": "15", "name": "شاتوه"}, {"id": "16", "name": "نادى ضباط الشرطة"}, {"id": "17", "name": "الطاهره"}, {"id": "18", "name": "الجيل الصاعد"}, {"id": "19", "name": "عطارة الابرار"}, {"id": "20", "name": "خير زمان"}, {"id": "21", "name": "السلطان"}, {"id": "22", "name": "محمصة درة"}, {"id": "23", "name": "مصطفى سعد"}, {"id": "24", "name": "الامير"}, {"id": "25", "name": "محمصة 100 100"}, {"id": "26", "name": "امجد قراميط"}, {"id": "27", "name": "شوكوبن"}, {"id": "28", "name": "ليليان"}, {"id": "29", "name": "شاتوه 2"}, {"id": "30", "name": "السلطانه"}, {"id": "31", "name": "الروضه"}, {"id": "32", "name": "اسلام حرب"}, {"id": "33", "name": "ديسباسيتو"}, {"id": "34", "name": "عطا العطار"}];
+const EXCEL_ITEMS=[{"id": "1", "name": "اوريو بلاستيك"}, {"id": "2", "name": "روتس بلاستيك"}, {"id": "3", "name": "اوريو دولسيزا"}, {"id": "4", "name": "روتس دولسيزا"}, {"id": "5", "name": "كونو"}, {"id": "6", "name": "ستيك"}, {"id": "7", "name": "مغطس"}, {"id": "8", "name": "ويفر بلاستيك"}, {"id": "9", "name": "ويفر فستق"}, {"id": "10", "name": "ويفر xl"}, {"id": "11", "name": "ويفر فواكه"}, {"id": "12", "name": "مارشيملو"}, {"id": "13", "name": "كوينز"}, {"id": "14", "name": "اوريو محشي"}, {"id": "15", "name": "اوريو فراوله"}, {"id": "16", "name": "توت 700"}, {"id": "17", "name": "توت اكياس"}, {"id": "18", "name": "سبريد كيلو"}, {"id": "19", "name": "سبريد 5"}, {"id": "20", "name": "سبريد 350"}, {"id": "38", "name": "توبينج350"}, {"id": "39", "name": "توبينح كيلو"}, {"id": "40", "name": "سبريد فستق كيلو"}, {"id": "41", "name": "سبريد فستق 200"}, {"id": "42", "name": "سبرنكلز 5"}, {"id": "43", "name": "سبرنكلز 2"}, {"id": "44", "name": "سبرنكلز دهبي"}, {"id": "45", "name": "ملبس"}, {"id": "46", "name": "بيرلز"}, {"id": "47", "name": "ببرونه"}, {"id": "21", "name": "مصاصه برنت"}, {"id": "22", "name": "مصاصه بطيخ"}, {"id": "23", "name": "معرض"}, {"id": "24", "name": "كريسماس"}, {"id": "25", "name": "ويفر كوبايات"}, {"id": "26", "name": "تينا"}, {"id": "27", "name": "اوريو 5"}, {"id": "28", "name": "روتس 5"}, {"id": "29", "name": "تشيز كيك"}, {"id": "30", "name": "سبونج شيكولاته"}, {"id": "31", "name": "بسكوت زبده"}, {"id": "32", "name": "شمعه"}, {"id": "33", "name": "بسكوت فواكه"}, {"id": "34", "name": "اسبانى"}, {"id": "35", "name": "ماليزى"}, {"id": "36", "name": "كرانشي"}, {"id": "37", "name": "جيلى كولا"}, {"id": "48", "name": "سبونج فانيليا"}, {"id": "49", "name": "كرانشي 5"}];
+const EXCEL_REPS=[{"id": "1", "name": "محمد الجمل"}, {"id": "2", "name": "احمد الجمل"}, {"id": "3", "name": "محمد شوقى"}];
+if(!db.customers.length) db.customers=EXCEL_CUSTOMERS.map(x=>({...x}));
+if(!db.items.length) db.items=EXCEL_ITEMS.map(x=>({...x,unit:'',price:0}));
+if(!db.reps.length) db.reps=EXCEL_REPS.map(x=>({...x,car:''}));
+persist();
+
+const $=id=>document.getElementById(id),num=x=>Number(x)||0,fmt=x=>num(x).toLocaleString('ar-EG',{maximumFractionDigits:2});
+function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('show'));$(id).classList.add('show');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='balances')renderBalances();if(id==='masters')renderMasters()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function fillSelect(id,arr,empty='— اختر —'){let s=$(id);if(!s)return;let old=s.value;s.innerHTML='<option value="">'+empty+'</option>'+arr.map(x=>`<option value="${esc(x.id)}">${esc(x.id+' - '+x.name)}</option>`).join('');if(arr.some(x=>String(x.id)===old))s.value=old}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderHomeCash(){let t=cashTotals();if($('homeCash'))$('homeCash').textContent=fmt(t.cash);if($('homeVodafone'))$('homeVodafone').textContent=fmt(t.vod);}
+function refresh(){renderHomeCash();fillSelect('customer',db.customers);fillSelect('fcustomer',db.customers,'الكل');fillSelect('item',db.items);fillSelect('fitem',db.items,'الكل');fillSelect('rep',db.reps);fillSelect('frep',db.reps,'الكل');$('nItems').textContent=db.items.length;$('nCustomers').textContent=db.customers.length;$('nMoves').textContent=db.moves.length;$('nSales').textContent=fmt(db.moves.filter(m=>m.type==='بيع').reduce((a,m)=>a+m.net,0));$('latest').innerHTML=db.moves.slice(-6).reverse().map(m=>`<div style="padding:7px;border-bottom:1px solid #eee">${esc(m.date)} — ${esc(m.type)} — ${esc(m.doc)} — ${fmt(m.net||m.amount)}</div>`).join('')||'لا توجد حركات بعد.';renderMasters();formRules()}
+function addCustomer(){let name=$('newCustomer').value.trim();if(!name)return alert('اكتب اسم العميل');let id='C'+String(Date.now()).slice(-7);db.customers.push({id,name,phone:$('custPhone').value,address:$('custAddress').value});persist();$('newCustomer').value=$('custPhone').value=$('custAddress').value='';refresh();alert('تم حفظ العميل بالكود '+id)}
+function addItem(){let name=$('newItem').value.trim();if(!name)return alert('اكتب اسم الصنف');let id='I'+String(Date.now()).slice(-7);db.items.push({id,name,unit:$('unit').value,price:num($('itemPrice').value)});persist();$('newItem').value=$('unit').value=$('itemPrice').value='';refresh();alert('تم حفظ الصنف بالكود '+id)}
+function addRep(){let name=$('newRep').value.trim();if(!name)return alert('اكتب اسم المندوب');let id='R'+String(Date.now()).slice(-7);db.reps.push({id,name,car:$('repCar').value});persist();$('newRep').value='';refresh();alert('تم حفظ المندوب')}
+function renderMasters(){if(!$('masterLists'))return;$('masterLists').innerHTML='<b>العملاء</b><p>'+db.customers.map(x=>esc(x.name)).join('، ')+'</p><b>الأصناف</b><p>'+db.items.map(x=>esc(x.name)).join('، ')+'</p><b>المناديب</b><p>'+db.reps.map(x=>esc(x.name)).join('، ')+'</p>'}
+function setType(t){$('type').value=t;formRules()}
+function formRules(){let t=$('type').value;let sale=t==='بيع';$('calc').textContent=sale?'صافي البيع = الكمية × السعر − الخصم − قيمة البونص.':'تُحدّث الأرصدة حسب نوع الحركة عند الحفظ.'}
+function clearMove(){['doc','qty','price','discount','bonus','amount','note','ref'].forEach(x=>$(x).value='');$('customer').value=$('item').value=$('car').value=$('rep').value='';$('type').value='بيع';$('pay').value='آجل';$('date').value=new Date().toISOString().slice(0,10)}
+function saveMove(){let type=$('type').value,date=$('date').value||new Date().toISOString().slice(0,10),item=db.items.find(x=>x.id===$('item').value),customer=db.customers.find(x=>x.id===$('customer').value),rep=db.reps.find(x=>x.id===$('rep').value),qty=num($('qty').value),price=num($('price').value),disc=num($('discount').value),bonus=num($('bonus').value),amount=num($('amount').value);
+if(['بيع','تحميل للعربية','وارد للمخزن','مرتجع من العميل للعربية','مرتجع من العربية للمخزن','مرتجع للمخزن الرئيسي للشركة','تنزيل العربيات في المخزن'].includes(type)&&(!item||qty<=0))return alert('اختر الصنف وأدخل كمية أكبر من صفر');
+if(type==='بيع'&&!customer)return alert('اختر العميل في فاتورة البيع');
+if(['تحميل للعربية','مرتجع من العميل للعربية','مرتجع من العربية للمخزن','تنزيل العربيات في المخزن','بيع'].includes(type)&&!$('car').value)return alert('اختر العربية');
+if(['إذن قبض','إذن صرف'].includes(type)&&amount<=0)return alert('أدخل المبلغ');
+if(type==='بيع'&&price<=0)price=item.price||0;
+let gross=qty*price,discountValue=gross*disc/100,net=Math.max(0,gross-discountValue-bonus*price);
+let m={id:Date.now()+Math.random(),type,date,doc:$('doc').value.trim()||('HM-'+Date.now()),itemId:item?.id||'',item:item?.name||'',customerId:customer?.id||'',customer:customer?.name||'',car:$('car').value,repId:rep?.id||'',rep:rep?.name||'',qty,price,discount:disc,discountValue,bonus,net,typeAmount:amount||net,pay:$('pay').value,amount, note:$('note').value,ref:$('ref').value};
+db.moves.push(m);persist();refresh();alert('تم حفظ الحركة بنجاح');clearMove()}
+function stockFor(itemId,car){let s=num(car?db.opening.cars?.[car]?.[itemId]:db.opening.warehouse?.[itemId]);for(let m of db.moves){if(m.itemId!==itemId)continue;let q=m.qty+m.bonus;if(!car){if(m.type==='وارد للمخزن'||m.type==='مرتجع من العربية للمخزن'||m.type==='تنزيل العربيات في المخزن')s+=q;if(m.type==='تحميل للعربية'||m.type==='مرتجع للمخزن الرئيسي للشركة')s-=q;}else if(m.car===car){if(m.type==='تحميل للعربية'||m.type==='مرتجع من العميل للعربية')s+=q;if(m.type==='بيع'||m.type==='مرتجع من العربية للمخزن'||m.type==='تنزيل العربيات في المخزن')s-=q;}}return s}
+function renderOpeningEditor(){let h='<h3>رصيد بداية المخزن الرئيسي</h3>'+openingTable('warehouse');for(let c of ['العربية 1','العربية 2','كبار العملاء'])h+='<h3>رصيد بداية '+c+'</h3>'+openingTable(c);$('openingEditor').innerHTML=h}
+function openingTable(car){return '<div class="tablewrap"><table><tr><th>الصنف</th><th>رصيد البداية</th></tr>'+db.items.map(i=>`<tr><td>${esc(i.name)}</td><td><input type="number" step="0.01" min="0" data-opening="${esc(car||'warehouse')}" data-item="${esc(i.id)}" value="${num(car?db.opening.cars?.[car]?.[i.id]:db.opening.warehouse?.[i.id])}"></td></tr>`).join('')+'</table></div>'}
+function saveOpenings(){document.querySelectorAll('[data-opening]').forEach(el=>{let loc=el.dataset.opening,id=el.dataset.item;if(loc==='warehouse')db.opening.warehouse[id]=num(el.value);else{db.opening.cars[loc]=db.opening.cars[loc]||{};db.opening.cars[loc][id]=num(el.value)}});persist();renderBalances();alert('تم حفظ أرصدة بداية المخزن والعربيات')}
+function saveCashOpening(){db.opening.cash=num($('openCash').value);db.opening.vodafone=num($('openVodafone').value);persist();renderBalances();alert('تم حفظ أرصدة بداية الخزنة')}
+function cashTotals(){let cash=num(db.opening.cash),vod=num(db.opening.vodafone);for(let m of db.moves){let a=m.type==='بيع'?m.net:(m.type==='إذن قبض'?m.amount:0);if(m.type==='إذن صرف')a=-m.amount;if(m.type==='بيع'&&m.pay==='آجل')a=0;if(m.type==='إذن قبض'&&m.pay==='آجل')a=0;if(m.pay==='نقدي')cash+=a;else if(m.pay==='فودافون كاش')vod+=a;}return {cash,vod,total:cash+vod}}
+function renderCashbox(){let t=cashTotals();$('openCash').value=num(db.opening.cash);$('openVodafone').value=num(db.opening.vodafone);$('cashboxSummary').innerHTML=`<div class="grid"><div class="card"><label>رصيد النقدية الحالي</label><div class="stat">${fmt(t.cash)}</div></div><div class="card"><label>رصيد فودافون كاش الحالي</label><div class="stat">${fmt(t.vod)}</div></div><div class="card full"><label>إجمالي رصيد الخزنة</label><div class="stat">${fmt(t.total)}</div></div></div>`}
+
+function renderBalances(){renderOpeningEditor();renderCashbox();let h='<h3>المخزن الرئيسي</h3>'+balanceTable(null);for(let c of ['العربية 1','العربية 2','كبار العملاء'])h+='<h3>تقرير رصيد '+c+'</h3>'+balanceTable(c);$('balanceTables').innerHTML=h}
+function balanceTable(car){return '<div class="tablewrap"><table><tr><th>كود الصنف</th><th>الصنف</th><th>الرصيد</th></tr>'+db.items.map(i=>`<tr><td>${esc(i.id)}</td><td>${esc(i.name)}</td><td>${fmt(stockFor(i.id,car))}</td></tr>`).join('')+'</table></div>'}
+function matches(m){let f=$('from').value,t=$('to').value;return(!f||m.date>=f)&&(!t||m.date<=t)&&(!$('fitem').value||m.itemId===$('fitem').value)&&(!$('fcustomer').value||m.customerId===$('fcustomer').value)&&(!$('fcar').value||m.car===$('fcar').value)&&(!$('frep').value||m.repId===$('frep').value)}
+function stockAt(itemId,car,endDate){let s=num(car?db.opening.cars?.[car]?.[itemId]:db.opening.warehouse?.[itemId]);for(let m of db.moves){if(m.itemId!==itemId||(endDate&&m.date>endDate))continue;let q=num(m.qty)+num(m.bonus);if(!car){if(m.type==='وارد للمخزن'||m.type==='مرتجع من العربية للمخزن'||m.type==='تنزيل العربيات في المخزن')s+=q;if(m.type==='تحميل للعربية'||m.type==='مرتجع للمخزن الرئيسي للشركة')s-=q;}else if(m.car===car){if(m.type==='تحميل للعربية'||m.type==='مرتجع من العميل للعربية')s+=q;if(m.type==='بيع'||m.type==='مرتجع من العربية للمخزن'||m.type==='تنزيل العربيات في المخزن')s-=q;}}return s}
+function runReport(){let type=$('rtype').value,ms=db.moves.filter(matches);let endDate=$('to').value; if(type==='warehouseBalance'||type==='carBalance'){let items=db.items.filter(i=>!$('fitem').value||i.id===$('fitem').value);let cars=type==='warehouseBalance'?[null]:($('fcar').value?[$('fcar').value]:['العربية 1','العربية 2','كبار العملاء']);let rows=[];for(let car of cars)for(let i of items)rows.push({الموقع:car||'المخزن الرئيسي',كود_الصنف:i.id,الصنف:i.name,الرصيد:stockAt(i.id,car,endDate)});lastReport=rows;$('reportTitle').innerHTML='<h2>'+(type==='warehouseBalance'?'رصيد المخزن الرئيسي':'أرصدة العربيات')+'</h2>';$('reportTable').innerHTML=tableFrom(rows);$('reportSummary').textContent='عدد الأصناف: '+rows.length+' — الرصيد محسوب حتى: '+(endDate||'تاريخ اليوم');return}if(type==='incoming'||type==='supplies'){let wanted=type==='incoming'?'وارد للمخزن':'إذن قبض';let filtered=ms.filter(m=>m.type===wanted);lastReport=filtered.map(m=>type==='incoming'?({التاريخ:m.date,رقم_الإذن:m.doc,الصنف:m.item,الكمية:m.qty,المندوب:m.rep,البيان:m.note}):({التاريخ:m.date,رقم_الإذن:m.doc,العميل:m.customer,المبلغ:m.amount,طريقة_السداد:m.pay,البيان:m.note}));$('reportTitle').innerHTML='<h2>'+(type==='incoming'?'تقرير الوارد للمخزن':'تقرير التوريدات والتحصيلات')+'</h2>';$('reportTable').innerHTML=tableFrom(lastReport);$('reportSummary').textContent='عدد الحركات: '+filtered.length+' — الإجمالي: '+fmt(filtered.reduce((a,m)=>a+num(type==='incoming'?m.qty:m.amount),0));return}if(type==='customerStatement'){let cid=$('fcustomer').value;if(!cid)return alert('اختر العميل أولاً من خانة العميل');let cust=db.customers.find(c=>c.id===cid);let cm=ms.filter(m=>m.customerId===cid&&(m.type==='بيع'||m.type==='إذن قبض'));let rows=cm.map(m=>({التاريخ:m.date,نوع_الحركة:m.type,رقم_الفاتورة:m.doc,العميل:m.customer,الصنف:m.item,الكمية:m.type==='بيع'?m.qty:'',إجمالي_البيع:m.type==='بيع'?m.qty*m.price:0,الخصم:m.type==='بيع'?m.discountValue:0,صافي_المبيعات:m.type==='بيع'?m.net:0,التحصيل:m.type==='إذن قبض'?m.amount:((m.type==='بيع'&&m.pay!=='آجل')?m.net:0),طريقة_السداد:m.pay,البيان:m.note})).sort((a,b)=>String(a.التاريخ).localeCompare(String(b.التاريخ)));let sales=cm.filter(m=>m.type==='بيع').reduce((a,m)=>a+m.net,0),paid=cm.reduce((a,m)=>a+(m.type==='إذن قبض'?m.amount:((m.type==='بيع'&&m.pay!=='آجل')?m.net:0)),0);lastReport=rows;$('reportTitle').innerHTML='<h2>كشف حساب العميل: '+esc(cust?.name||'')+'</h2>';$('reportTable').innerHTML=tableFrom(rows);$('reportSummary').textContent='إجمالي صافي المبيعات: '+fmt(sales)+' — إجمالي التحصيل: '+fmt(paid)+' — الرصيد المستحق: '+fmt(sales-paid);return}if(type==='cashbox'){let rows=ms.filter(m=>m.type==='إذن قبض'||m.type==='إذن صرف'||m.type==='بيع').map(m=>({التاريخ:m.date,نوع_الحركة:m.type,رقم_المستند:m.doc,العميل:m.customer,طريقة_الدفع:m.pay,مقبوض:m.type==='إذن صرف'?0:(m.type==='بيع'&&m.pay!=='آجل'?m.net:(m.type==='إذن قبض'?m.amount:0)),مصروف:m.type==='إذن صرف'?m.amount:0,البيان:m.note}));lastReport=rows;$('reportTable').innerHTML=tableFrom(rows);let t=cashTotals();$('reportSummary').textContent='رصيد النقدية: '+fmt(t.cash)+' — رصيد فودافون كاش: '+fmt(t.vod)+' — الإجمالي: '+fmt(t.total);return}if(type!=='all'&&!['salesitems','salescustomers','salescars','salesreps','customerStatement'].includes(type))ms=ms.filter(m=>m.type===type);if(type==='salesitems'||type==='salescustomers'||type==='salescars'||type==='salesreps'){let key={salesitems:'item',salescustomers:'customer',salescars:'car',salesreps:'rep'}[type],map={};ms.filter(m=>m.type==='بيع').forEach(m=>{let k=m[key]||'غير محدد';map[k]??={name:k,qty:0,gross:0,discount:0,net:0,count:0};map[k].qty+=m.qty;map[k].gross+=m.qty*m.price;map[k].discount+=m.discountValue;map[k].net+=m.net;map[k].count++});lastReport=Object.values(map).map(x=>({الاسم:x.name,عدد_الفواتير:x.count,الكمية:x.qty,إجمالي_أصل_السعر:x.gross,الخصم:x.discount,صافي_المبيعات:x.net}));$('reportTable').innerHTML=tableFrom(lastReport);$('reportSummary').textContent='عدد السجلات: '+lastReport.length+' — صافي المبيعات: '+fmt(lastReport.reduce((a,x)=>a+x.صافي_المبيعات,0));return}
+lastReport=ms.map(m=>({التاريخ:m.date,النوع:m.type,رقم_المستند:m.doc,العميل:m.customer,الصنف:m.item,العربية:m.car,المندوب:m.rep,الكمية:m.qty,السعر:m.price,الخصم:m.discountValue,البونص:m.bonus,صافي_البيع:m.net,المبلغ:m.amount,طريقة_الدفع:m.pay,البيان:m.note}));$('reportTable').innerHTML=tableFrom(lastReport);$('reportSummary').textContent='عدد الحركات: '+ms.length+' — صافي المبيعات: '+fmt(ms.filter(m=>m.type==='بيع').reduce((a,m)=>a+m.net,0))}
+function tableFrom(rows){if(!rows.length)return'<p class="muted">لا توجد بيانات مطابقة للفلاتر.</p>';let keys=Object.keys(rows[0]);return'<div class="tablewrap"><table><thead><tr>'+keys.map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+keys.map(k=>'<td>'+esc(typeof r[k]==='number'?fmt(r[k]):r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function exportReport(){if(!lastReport.length)return alert('اعرض التقرير أولاً');let keys=Object.keys(lastReport[0]),csv='\\ufeff'+[keys.join(','),...lastReport.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\\n');download(csv,'happy-mix-report.csv','text/csv;charset=utf-8')}
+function backup(){download(JSON.stringify(db,null,2),'happy-mix-backup.json','application/json')}
+function download(data,name,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.items||!x.customers||!x.moves)throw 0;db=x;persist();refresh();alert('تمت استعادة النسخة الاحتياطية')}catch(_){alert('ملف النسخة الاحتياطية غير صالح')}};r.readAsText(f)}
+$('date').value=new Date().toISOString().slice(0,10);refresh();
+</script></body></html>
